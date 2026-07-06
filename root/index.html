@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<body style="font-family:sans-serif;direction:rtl">
+
+<h3>تست Builder</h3>
+
+<input id="ch" placeholder="channelName" value="test">
+<br><br>
+
+<button onclick="run()">اجرا</button>
+
+<pre id="out"></pre>
+
+<script>
+async function run() {
+  const res = await fetch("https://builder.shirazi-georgia-169.workers.dev/build", {
+    method: "POST",
+    headers: {"Content-Type":"application/json"},
+    body: JSON.stringify({
+      channelName: document.getElementById("ch").value
+    })
+  });
+
+  const text = await res.text();
+  document.getElementById("out").textContent = text;
+}
+</script>
+
+</body>
+</html>
